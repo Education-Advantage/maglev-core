@@ -25,11 +25,13 @@ FactoryBot.define do
                                                       site_scoped: true,
                                                       singleton: true,
                                                       insert_at: 'top',
+                                                      blocks_presentation: 'tree',
                                                       settings: [{ label: 'Logo', id: 'logo', type: 'image' }],
                                                       blocks: [
                                                         {
                                                           name: 'Menu item',
                                                           type: 'menu_item',
+                                                          accept: %w[menu_item],
                                                           settings: [
                                                             { label: 'Label', id: 'label', type: 'text', default: 'Menu item' },
                                                             { label: 'Link', id: 'link', type: 'link', default: '/' }
