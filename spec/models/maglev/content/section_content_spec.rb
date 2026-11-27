@@ -51,7 +51,7 @@ RSpec.describe Maglev::Content::SectionContent do
   end
 
   context '#root_blocks' do
-    let(:store) { build(:sections_content_store, :with_navbar, page: page) }
+    let(:page) { build(:page, :with_navbar) }
 
     it 'returns only the blocks without a parent' do
       # the menu_item type is both root-eligible and accepted as a child of itself:
@@ -62,7 +62,7 @@ RSpec.describe Maglev::Content::SectionContent do
   end
 
   context '#child_blocks_of' do
-    let(:store) { build(:sections_content_store, :with_navbar, page: page) }
+    let(:page) { build(:page, :with_navbar) }
 
     it 'returns the direct children of the given block' do
       expect(section_content.child_blocks_of('menu-item-1').map(&:id)).to eq %w[menu-item-1-1 menu-item-1-2]

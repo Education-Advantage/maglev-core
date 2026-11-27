@@ -19,8 +19,7 @@ describe 'Maglev::Editor::SectionBlocks', type: :request do
     end
 
     context 'when the section presents its blocks as a tree' do
-      let(:site_store) { fetch_sections_store('_site') }
-      let(:navbar_section) { site_store.find_section_by_type('navbar') }
+      let(:navbar_section) { site.find_section('navbar') }
       let(:section_id) { navbar_section['id'] }
 
       # rubocop:disable Style/StringHashKeys
@@ -53,8 +52,8 @@ describe 'Maglev::Editor::SectionBlocks', type: :request do
             ]
           }
         ]
-        site_store.sections_translations_will_change!
-        site_store.save!
+        site.sections_translations_will_change!
+        site.save!
       end
       # rubocop:enable Style/StringHashKeys
 

@@ -73,7 +73,7 @@ describe Maglev::Content::SortSectionBlocksService do
       # blocks are appended to the flat list as the editor creates them, so the children
       # of a menu item are rarely stored right after it
       let!(:page) do
-        create(:page, header_sections: [{
+        create(:page, sections: [{
                  id: 'abc',
                  type: 'navbar',
                  settings: [{ id: :logo, value: 'logo.png' }],
@@ -100,7 +100,7 @@ describe Maglev::Content::SortSectionBlocksService do
       end
 
       def block_ids_in_store
-        site_scoped_store.reload.sections.dig(0, 'blocks').map { |block| block['id'] }
+        site.reload.sections.dig(0, 'blocks').map { |block| block['id'] }
       end
 
       context 'sorting the root blocks' do
