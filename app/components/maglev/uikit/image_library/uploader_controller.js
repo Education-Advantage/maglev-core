@@ -65,7 +65,8 @@ export default class extends Controller {
     const files = this.fileInputTarget.files
     for (var i = 0; i < files.length; i++) {
       const file = files[i]
-      if (file && file.size <= this.maxsizeValue) {
+      // No limit is given as 0
+      if (file && (!this.maxsizeValue || file.size <= this.maxsizeValue)) {
         allowedFiles.push(file)
       } else return false
     }
