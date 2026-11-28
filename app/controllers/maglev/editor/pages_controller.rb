@@ -72,7 +72,7 @@ module Maglev
         params.require(:page).permit(:title, :path, :layout_id,
                                      :seo_title, :meta_description,
                                      :og_title, :og_description, :og_image_url,
-                                     :visible, :lock_version)
+                                     :lock_version)
       end
 
       def query_params(from_list: false)

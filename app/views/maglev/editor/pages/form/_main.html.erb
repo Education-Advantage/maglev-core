@@ -7,7 +7,5 @@
     <%= f.hidden_field :layout_id, value: maglev_theme.layouts.first.id %>
   <% end %>
 
-  <%= f.text_field :path unless f.object.index? %>  
-
-  <%= f.check_box :visible, placeholder: t('maglev.editor.placeholders.pages.visible_placeholder') %>
+  <%= f.text_field :path unless f.object.index? %>
 </div>

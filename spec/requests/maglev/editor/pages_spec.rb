@@ -81,6 +81,11 @@ describe 'Maglev::Editor::Pages', type: :request do
       get "/maglev/editor/en/#{home_page.id}/pages/#{home_page.id}/edit"
       expect(response).to be_successful
     end
+
+    it "doesn't offer to hide the page, which unpublishing it does" do
+      get "/maglev/editor/en/#{home_page.id}/pages/#{home_page.id}/edit"
+      expect(response.body).not_to include('page[visible]')
+    end
   end
 
   describe 'PUT /maglev/editor/:context/pages/:id' do
@@ -88,6 +93,11 @@ describe 'Maglev::Editor::Pages', type: :request do
       put "/maglev/editor/en/#{home_page.id}/pages/#{home_page.id}", params: { page: { title: 'Home page [UPDATED]' } }
       expect(response.status).to eq(303)
       expect(home_page.reload.title).to eq('Home page [UPDATED]')
+    end
+
+    it 'leaves the page visible' do
+      put "/maglev/editor/en/#{home_page.id}/pages/#{home_page.id}", params: { page: { title: 'Home', visible: '0' } }
+      expect(home_page.reload).to be_visible
     end
   end
 
