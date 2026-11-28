@@ -7,8 +7,8 @@ module Maglev
   class UnpublishPageService
     include Injectable
 
-    argument :theme
-    argument :site
+    # The editor calls the container's unpublish_page with the theme and site too, as it does publish, for a host app's
+    # own service to use
     argument :page
 
     def call

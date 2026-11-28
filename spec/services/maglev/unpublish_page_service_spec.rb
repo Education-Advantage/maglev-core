@@ -9,7 +9,7 @@ describe Maglev::UnpublishPageService do
   let(:page) { create(:page) }
   let(:other_page) { create(:page, title: 'About us', path: 'about-us') }
 
-  subject { service.call(theme: theme, site: site, page: page) }
+  subject { service.call(page: page) }
 
   def published_stores(page = nil)
     Maglev::SectionsContentStore.published.where(maglev_page_id: page&.id).order(:handle).pluck(:handle)
