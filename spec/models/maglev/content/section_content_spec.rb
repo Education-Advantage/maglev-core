@@ -5,8 +5,11 @@ require 'rails_helper'
 RSpec.describe Maglev::Content::SectionContent do
   let(:theme) { build(:theme) }
   let(:page) { build(:page) }
-  let(:raw_section_content) { page.sections.first }
-  let(:section_content) { described_class.build(theme: theme, raw_section_content: raw_section_content) }
+  let(:store) { build(:sections_content_store, page: page) }
+  let(:raw_section_content) { store.sections.first }
+  let(:section_content) do
+    described_class.build(theme: theme, store_handle: 'main', raw_section_content: raw_section_content)
+  end
 
   context '#label' do
     it 'takes the first text setting value' do
@@ -29,7 +32,7 @@ RSpec.describe Maglev::Content::SectionContent do
   end
 
   context '#blocks' do
-    let(:page) { build(:page, :with_navbar) }
+    let(:store) { build(:sections_content_store, :with_navbar, page: page) }
 
     it 'builds all the blocks of the section' do
       expect(section_content.blocks.count).to eq 4
@@ -51,7 +54,7 @@ RSpec.describe Maglev::Content::SectionContent do
   end
 
   context '#root_blocks' do
-    let(:page) { build(:page, :with_navbar) }
+    let(:store) { build(:sections_content_store, :with_navbar, page: page) }
 
     it 'returns only the blocks without a parent' do
       # the menu_item type is both root-eligible and accepted as a child of itself:
@@ -62,7 +65,7 @@ RSpec.describe Maglev::Content::SectionContent do
   end
 
   context '#child_blocks_of' do
-    let(:page) { build(:page, :with_navbar) }
+    let(:store) { build(:sections_content_store, :with_navbar, page: page) }
 
     it 'returns the direct children of the given block' do
       expect(section_content.child_blocks_of('menu-item-1').map(&:id)).to eq %w[menu-item-1-1 menu-item-1-2]
