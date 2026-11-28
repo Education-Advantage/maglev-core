@@ -80,7 +80,8 @@ export default class extends Controller {
     const marker = this.focalPointMarkerTarget
     if (!box) return marker.classList.add('hidden')
 
-    const container = marker.offsetParent.getBoundingClientRect()
+    // The preview's box, which the marker is positioned in; a hidden marker has no offsetParent to ask
+    const container = marker.parentElement.getBoundingClientRect()
     const x = parseFloat(this.hiddenFocalXInputTarget.value || 50)
     const y = parseFloat(this.hiddenFocalYInputTarget.value || 50)
     marker.style.left = `${box.left - container.left + box.width * x / 100 - MARKER_OFFSET}px`
