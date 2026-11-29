@@ -2,6 +2,35 @@
 
 # MaglevCMS
 
+## About this fork
+
+This is [Education Advantage](https://www.eduadv.com.au)'s fork of [maglevhq/maglev-core](https://github.com/maglevhq/maglev-core). Its `next` branch is upstream's `main` (the unreleased version 4) with fixes and features that are waiting on a pull request upstream, so that you can use them before they are merged. To use it, point your Gemfile at the branch:
+
+```ruby
+gem "maglevcms", github: "Education-Advantage/maglev-core", branch: "next"
+```
+
+`next` follows upstream: upstream's `main` is merged into it, never rebased, so a revision you pin stays reachable. A change leaves the list below once upstream has it. The fork's `main` is an unchanged copy of upstream's, and `ea` is `next` with the few changes only Education Advantage's site needs.
+
+| Change | Upstream |
+|---|---|
+| Nested blocks drawn only once in the editor's blocks tree | [#260](https://github.com/maglevhq/maglev-core/pull/260) |
+| Sorting a block's children leaves the other blocks in place | [#262](https://github.com/maglevhq/maglev-core/pull/262) |
+| Asset metadata read after the upload, on Rails 8.1.4 and later | [#266](https://github.com/maglevhq/maglev-core/pull/266) |
+| The boot check for a page's layout waits until the column exists | [#269](https://github.com/maglevhq/maglev-core/pull/269) |
+| Unpublishing a page from the editor | [#270](https://github.com/maglevhq/maglev-core/pull/270) |
+| The sitemap lists only published pages | [#271](https://github.com/maglevhq/maglev-core/pull/271) |
+| A published page can't be deleted | [#272](https://github.com/maglevhq/maglev-core/pull/272) |
+| An SVG asset served from its address is sandboxed | [#273](https://github.com/maglevhq/maglev-core/pull/273) |
+| Uploads limited by size and content type, in the configuration | [#274](https://github.com/maglevhq/maglev-core/pull/274) |
+| An image setting's focal point, chosen in the editor | [#275](https://github.com/maglevhq/maglev-core/pull/275) |
+| Deleting a block deletes its children with it | [#276](https://github.com/maglevhq/maglev-core/pull/276) |
+| The theme read from `config.maglev.theme_path` | Not yet offered |
+| The draft preview answers only those `config.is_authenticated` admits | Not yet offered |
+| Published pages carry none of the editor's data attributes | Not yet offered |
+| A publish or unpublish service can refuse with `Maglev::Errors::InvalidContent`, and the editor lists each problem, linked to its section | Not yet offered |
+| A block's other keys in the theme kept in `Maglev::Section::Block#options`, as a setting's are | Not yet offered |
+
 Visual page builder for Ruby on Rails (7.2+ and 8.x). Marketing and content people edit pages in the browser. Everything stays in your app—no separate CMS host or headless stack to run.
 
 ![MaglevCMS editor](https://github.com/user-attachments/assets/b3a1ad34-bbae-47d7-9661-7cec5342d027)
