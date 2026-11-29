@@ -155,8 +155,8 @@ FactoryBot.define do
                 {
                   type: 'jumbotron',
                   settings: {
-                    "title": "Let's create the product<br/>your clients<br/>will love.",
-                    "body": '<p>NoCoffee, passionated developers,<br/>creators of web applications, mobiles apps and<br/>fancy R&D projects.</p>'
+                    title: "Let's create the product<br/>your clients<br/>will love.",
+                    body: '<p>NoCoffee, passionated developers,<br/>creators of web applications, mobiles apps and<br/>fancy R&D projects.</p>'
                   },
                   blocks: []
                 },
@@ -192,8 +192,8 @@ FactoryBot.define do
                 {
                   type: 'jumbotron',
                   settings: {
-                    "title": 'About our awesome team',
-                    "body": '<p>NoCoffee, passionated developers,<br/>creators of web applications, mobiles apps and<br/>fancy R&D projects.</p>'
+                    title: 'About our awesome team',
+                    body: '<p>NoCoffee, passionated developers,<br/>creators of web applications, mobiles apps and<br/>fancy R&D projects.</p>'
                   },
                   blocks: []
                 }
