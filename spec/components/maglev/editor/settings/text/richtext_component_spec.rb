@@ -29,4 +29,20 @@ RSpec.describe Maglev::Editor::Settings::Text::RichtextComponent, type: :compone
       expect(rendered_content).to have_selector('[style*="--number-of-rows: 15;"]')
     end
   end
+
+  context 'when the theme gives the setting tables' do
+    let(:options) { { html: true, tables: true } }
+
+    it 'lets the editor insert a table' do
+      subject
+      expect(page).to have_selector('[data-uikit-form-richtext-tables-value="true"]')
+    end
+  end
+
+  context 'when the theme gives it none' do
+    it 'leaves tables out' do
+      subject
+      expect(page).to have_selector('[data-uikit-form-richtext-tables-value="false"]')
+    end
+  end
 end
