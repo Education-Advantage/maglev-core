@@ -25,7 +25,7 @@ gem "maglevcms", github: "Education-Advantage/maglev-core", branch: "next"
 | Uploads limited by size and content type, in the configuration | [#274](https://github.com/maglevhq/maglev-core/pull/274) |
 | An image setting's focal point, chosen in the editor | [#275](https://github.com/maglevhq/maglev-core/pull/275) |
 | Deleting a block deletes its children with it | [#276](https://github.com/maglevhq/maglev-core/pull/276) |
-| Tables in a rich text setting, with `tables: true` | Not yet offered |
+| Tables in a rich text setting, with `tables: true` | [#277](https://github.com/maglevhq/maglev-core/pull/277) |
 | The theme read from `config.maglev.theme_path` | Not yet offered |
 | The draft preview answers only those `config.is_authenticated` admits | Not yet offered |
 | Published pages carry none of the editor's data attributes | Not yet offered |
