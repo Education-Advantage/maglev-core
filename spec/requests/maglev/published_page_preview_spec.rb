@@ -85,11 +85,36 @@ RSpec.describe 'Maglev::PublishedPagePreviewController', type: :request do
         get '/contact'
         expect(response).to redirect_to('/contact-us')
       end
+
+      it 'keeps the query string, such as campaign parameters, when redirecting' do
+        get '/contact?utm_source=newsletter&utm_medium=email'
+        expect(response).to have_http_status(:moved_permanently)
+        expect(response).to redirect_to('/contact-us?utm_source=newsletter&utm_medium=email')
+      end
     end
 
     context 'requesting a non-existent page' do
       it 'returns a 404' do
         expect { get '/does-not-exist' }.to raise_error(ActionController::RoutingError)
+      end
+    end
+
+    context 'when the app answers a missing page itself, such as with a redirect' do
+      before do
+        allow_any_instance_of(Maglev::PublishedPagePreviewController).to receive(:content_not_found!) do |controller|
+          controller.redirect_to '/somewhere-else'
+        end
+      end
+
+      it 'answers a page that does not exist as the app says' do
+        get '/does-not-exist'
+        expect(response).to redirect_to('/somewhere-else')
+      end
+
+      it 'answers a page that has never been published as the app says' do
+        create(:page, title: 'Draft', path: 'draft')
+        get '/draft'
+        expect(response).to redirect_to('/somewhere-else')
       end
     end
   end
