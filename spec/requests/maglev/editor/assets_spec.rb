@@ -46,7 +46,7 @@ describe 'Maglev::Editor::Assets', type: :request do
         expect do
           post '/maglev/editor/assets',
                params: { asset: { file: fixture_file_upload('spec/fixtures/files/asset.jpg', 'image/jpeg') } }
-          expect(response).to have_http_status(:unprocessable_content)
+          expect(response).to be_unprocessable
         end.not_to change(Maglev::Asset, :count)
       ensure
         Maglev.config.asset_max_byte_size = 2_048_144

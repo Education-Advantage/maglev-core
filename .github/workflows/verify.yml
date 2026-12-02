@@ -1,13 +1,18 @@
 name: Verify
 on:
   push:
-    branches: [main]
+    branches: [main, next, ea]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   tests:
     name: Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     services:
       postgres:
@@ -43,6 +48,7 @@ jobs:
         options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=10s --health-timeout=5s --health-retries=3
 
     strategy:
+      fail-fast: false
       matrix:
         gemfile: ["Gemfile.rails_7_2", "Gemfile"]
         database: [postgres, sqlite, mysql, mariadb]
@@ -154,3 +160,15 @@ jobs:
           MAGLEV_APP_DATABASE_USERNAME: "root"
           MAGLEV_APP_DATABASE_PASSWORD: "password"
         run: bundle exec rspec
+
+  # Single, stable check name to require in branch protection, so the
+  # matrix can change without editing the protection rules.
+  verify:
+    name: Verify
+    if: ${{ always() }}
+    needs: tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Fail unless every test job passed
+        if: ${{ needs.tests.result != 'success' }}
+        run: exit 1
