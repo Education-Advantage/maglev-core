@@ -37,7 +37,7 @@ describe 'Maglev::Editor::Publication', type: :request do
       it 'lists each problem with a link to the section or block that holds it' do
         post "/maglev/editor/en/#{home_page.id}/publication", as: :turbo_stream
 
-        expect(response).to have_http_status(:unprocessable_content)
+        expect(response).to be_unprocessable
         expect(response.media_type).to eq('text/vnd.turbo-stream.html')
         expect(response.body).to include('Heading can&#39;t be blank', 'Cards, Card 2', 'Link is invalid')
         expect(response.body).to include(%(href="/maglev/editor/en/#{home_page.id}/sections/abc/edit"))
@@ -91,7 +91,7 @@ describe 'Maglev::Editor::Publication', type: :request do
       it 'lists each problem with a link to the section on the page that holds it' do
         delete "/maglev/editor/en/#{home_page.id}/publication", as: :turbo_stream
 
-        expect(response).to have_http_status(:unprocessable_content)
+        expect(response).to be_unprocessable
         expect(response.body).to include('This page can&#39;t be unpublished yet', 'Our team, Hero',
                                          'Links to this page')
         expect(response.body).to include(%(href="/maglev/editor/en/#{about_page.id}/sections/abc/edit"))

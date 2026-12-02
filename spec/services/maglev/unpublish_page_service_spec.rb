@@ -12,7 +12,7 @@ describe Maglev::UnpublishPageService do
   subject { service.call(page: page) }
 
   def published_stores(page = nil)
-    Maglev::SectionsContentStore.published.where(maglev_page_id: page&.id).order(:handle).pluck(:handle)
+    Maglev::SectionsContentStore.published.where(maglev_page_id: page&.id).pluck(:handle).sort
   end
 
   context 'when the page has never been published' do
