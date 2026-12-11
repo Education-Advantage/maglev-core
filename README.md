@@ -29,14 +29,14 @@ gem "maglevcms", github: "Education-Advantage/maglev-core", branch: "next"
 | An old path's redirect to its page keeps the query string | [#278](https://github.com/maglevhq/maglev-core/pull/278) |
 | A missing page is answered through `content_not_found!`, which an app can override | [#279](https://github.com/maglevhq/maglev-core/pull/279) |
 | An app's own links in the editor's sidebar, with `config.sidebar_links` | [#280](https://github.com/maglevhq/maglev-core/pull/280) |
-| A page's `og:type`, website or article, chosen in its SEO tab | Not yet offered |
-| A rich text setting's `formats:` choose what its editor offers | Not yet offered |
-| The theme read from `config.maglev.theme_path` | Not yet offered |
-| The draft preview answers only those `config.is_authenticated` admits | Not yet offered |
-| Published pages carry none of the editor's data attributes | Not yet offered |
-| A publish or unpublish service can refuse with `Maglev::Errors::InvalidContent`, and the editor lists each problem, linked to its section | Not yet offered |
-| A block's other keys in the theme kept in `Maglev::Section::Block#options`, as a setting's are | Not yet offered |
-| A published page answers a request that accepts any format (`Accept: */*`), as uptime monitors and most crawlers send | Not yet offered |
+| A page's `og:type`, website or article, chosen in its SEO tab | [#282](https://github.com/maglevhq/maglev-core/pull/282) |
+| A rich text setting's `formats:` choose what its editor offers | [#287](https://github.com/maglevhq/maglev-core/pull/287) |
+| The theme read from `config.maglev.theme_path` | [#283](https://github.com/maglevhq/maglev-core/pull/283) |
+| The draft preview answers only those `config.is_authenticated` admits | [#284](https://github.com/maglevhq/maglev-core/pull/284) |
+| Published pages carry none of the editor's data attributes | [#285](https://github.com/maglevhq/maglev-core/pull/285) |
+| A publish or unpublish service can refuse with `Maglev::Errors::InvalidContent`, and the editor lists each problem, linked to its section | [#288](https://github.com/maglevhq/maglev-core/pull/288) |
+| A block's other keys in the theme kept in `Maglev::Section::Block#options`, as a setting's are | [#286](https://github.com/maglevhq/maglev-core/pull/286) |
+| A published page answers a request that accepts any format (`Accept: */*`), as uptime monitors and most crawlers send | [#281](https://github.com/maglevhq/maglev-core/pull/281) |
 
 Visual page builder for Ruby on Rails (7.2+ and 8.x). Marketing and content people edit pages in the browser. Everything stays in your app—no separate CMS host or headless stack to run.
 
