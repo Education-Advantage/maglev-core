@@ -36,6 +36,7 @@ gem "maglevcms", github: "Education-Advantage/maglev-core", branch: "next"
 | Published pages carry none of the editor's data attributes | Not yet offered |
 | A publish or unpublish service can refuse with `Maglev::Errors::InvalidContent`, and the editor lists each problem, linked to its section | Not yet offered |
 | A block's other keys in the theme kept in `Maglev::Section::Block#options`, as a setting's are | Not yet offered |
+| A published page answers a request that accepts any format (`Accept: */*`), as uptime monitors and most crawlers send | Not yet offered |
 
 Visual page builder for Ruby on Rails (7.2+ and 8.x). Marketing and content people edit pages in the browser. Everything stays in your app—no separate CMS host or headless stack to run.
 
