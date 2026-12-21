@@ -10,7 +10,7 @@ This is [Education Advantage](https://www.eduadv.com.au)'s fork of [maglevhq/mag
 gem "maglevcms", github: "Education-Advantage/maglev-core", branch: "next"
 ```
 
-`next` follows upstream: upstream's `main` is merged into it, never rebased, so a revision you pin stays reachable. A change leaves the list below once upstream has it. The fork's `main` is an unchanged copy of upstream's, and `ea` is `next` with the few changes only Education Advantage's site needs.
+`next` follows upstream: upstream's `main` is merged into it, never rebased, so a revision you pin stays reachable. A change leaves the list below once upstream has it, and one upstream declined stays, with why beneath the list. The fork's `main` is an unchanged copy of upstream's, and `ea` is `next` with the few changes only Education Advantage's site needs.
 
 | Change | Upstream |
 |---|---|
@@ -36,7 +36,9 @@ gem "maglevcms", github: "Education-Advantage/maglev-core", branch: "next"
 | Published pages carry none of the editor's data attributes | [#285](https://github.com/maglevhq/maglev-core/pull/285) |
 | A publish or unpublish service can refuse with `Maglev::Errors::InvalidContent`, and the editor lists each problem, linked to its section | [#288](https://github.com/maglevhq/maglev-core/pull/288) |
 | A block's other keys in the theme kept in `Maglev::Section::Block#options`, as a setting's are | [#286](https://github.com/maglevhq/maglev-core/pull/286) |
-| A published page answers a request that accepts any format (`Accept: */*`), as uptime monitors and most crawlers send | [#281](https://github.com/maglevhq/maglev-core/pull/281) |
+| A published page answers a request that accepts any format (`Accept: */*`), as uptime monitors and most crawlers send | [#281](https://github.com/maglevhq/maglev-core/pull/281), declined for [#293](https://github.com/maglevhq/maglev-core/pull/293) |
+
+Upstream fixed the 404 that a request sending only `Accept: */*` gets in its own way ([#293](https://github.com/maglevhq/maglev-core/pull/293)): it names more crawlers and uptime monitors in `Maglev::PreviewConstraint::CRAWLER_USER_AGENTS`, and a request like that still reaches a published page only when its user agent is on that list. Better Stack's uptime monitor and any crawler the list leaves out still get the 404 upstream, so `next` keeps this change, which answers such a request whatever its user agent and still finds no page for a request that asks only for another format, such as `application/json`. Leave it in place when merging upstream's `main`, even though upstream's fix touches the same file.
 
 Visual page builder for Ruby on Rails (7.2+ and 8.x). Marketing and content people edit pages in the browser. Everything stays in your app—no separate CMS host or headless stack to run.
 
